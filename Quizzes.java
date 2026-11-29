@@ -44,9 +44,8 @@ public class Quizzes {
         loadQuestions();
     }
 
+    //  Adds questions to the allQuestions list for each category
     private void loadQuestions() {
-        // Adds questions to the allQuestions list for each category
-    
         // Category 1: Programming (5 questions)
         allQuestions.add(new Question(
             "Programming",
@@ -142,6 +141,23 @@ public class Quizzes {
             List.of("A piano", "A locksmith", "A treasure chest", "A car"),
             "A piano"
         ));
-    
+    }
+
+    // Filters questions by category and shuffles their order
+    public List<Question> getQuestionsByCategory(String category) {
+        List<Question> selected = new ArrayList<>();
+        
+        if (category.equals("All")) {
+            selected.addAll(allQuestions);
+        } else {
+            for (Question q : allQuestions) {
+                if (q.getCategory().equals(category)) {
+                    selected.add(q);
+                }
+            }
+        }
+        
+        Collections.shuffle(selected);
+        return selected;
     }
 }
