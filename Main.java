@@ -1,9 +1,10 @@
-
+import java.util.List;
 public class Main {
 
     public static void main(String arg[]){
         System.out.println("Hello wrold");
-        checkInputValidator();
+       // checkInputValidator();
+        getSelectedQuizzes();
      
     }
 
@@ -32,4 +33,33 @@ public class Main {
         String playAgain = validator.checkPlayAgain();
         System.out.println("Play again: " + playAgain);
     }
+
+    public static void getSelectedQuizzes(){
+        SelectedQuizzes selectedQuizzes = new SelectedQuizzes();
+
+        // Get 3 random Programming questions
+        List<Quizzes.Question> questions = selectedQuizzes.getSelectedQuizzes("Programming", 3);
+        
+        // Print the questions
+        System.out.println("=== PROGRAMMING QUESTIONS ===");
+        for (Quizzes.Question q : questions) {
+            System.out.println("\n" + q.getQuestionText());
+            System.out.println("Answer: " + q.getCorrectAnswer());
+        }
+
+        // Get 5 random questions from all categories
+        List<Quizzes.Question> allQuestions = selectedQuizzes.getSelectedQuizzes("All", 5);
+        
+        System.out.println("\n=== ALL QUESTIONS ===");
+        for (Quizzes.Question q : allQuestions) {
+            System.out.println("\n" + q.getQuestionText());
+            System.out.println("Answer: " + q.getCorrectAnswer());
+        }
+
+        // Check available questions
+        int available = selectedQuizzes.getAvailableQuestionsCount("All");
+        System.out.println("\nAvailable Animal questions: " + available);
+    }
+
+
 }
