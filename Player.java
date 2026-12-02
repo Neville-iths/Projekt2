@@ -14,21 +14,11 @@ public class Player {
     } 
     public void setPoints (int points) {
         this.points = points;
-
-    }                                       //För att testa poäng, behövs inte i spelet.
+        //För att testa poäng, behövs inte i spelet (tror jag)
+    }                                       
     public void increaseScore() {
         points++;
 
-    }
-    
-    public static void main(String[] args) {
-
-        Player spelare = new Player("Gamer");
-        spelare.setPoints(10);
-        spelare.increaseScore();
-
-        System.out.println(spelare.getName());   
-        System.out.println(spelare.getPoints()); 
-    }                                               //Test
+    }                                               
 
 }
