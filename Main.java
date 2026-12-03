@@ -38,7 +38,8 @@ public class Main {
             }
         }
         //Results in the end of quiz
-        System.out.println("Results: " + player.getName());
+        System.out.println("Results");
+        System.out.println("Name: " + player.getName());
         System.out.println("Correct Answers: " + player.getPoints() + " of " + questions.size());
         System.out.println("Total points: " + player.getPoints());
 
