@@ -10,6 +10,7 @@ public class InputValidator {
         System.out.print("Enter your name: ");
         String name = scanner.nextLine();
 
+        // Keep asking until name is valid (not empty and only letters/spaces)
         while (name.trim().isEmpty() || !name.matches("[a-zA-Z ]+")) {
             System.out.println("Invalid name! Use letters only.");
             System.out.print("Enter your name again: ");
@@ -21,21 +22,26 @@ public class InputValidator {
 
     // Gets a valid category choice.
     public int checkCategory(String[] categories) {
-
         int choice = -1;
 
         while (choice < 0 || choice >= categories.length) {
+            // Fixing 5: Display all categories with numbers so user knows their options
+            System.out.println("Choose a category:");
+            for (int i = 0; i < categories.length; i++) {
+                System.out.println("  " + i + " - " + categories[i]);
+            }
+            System.out.print("Enter your choice: ");
 
-            System.out.print("Choose a category: ");
-
+            // Check if input is an integer before reading
             if (scanner.hasNextInt()) {
                 choice = scanner.nextInt();
-                scanner.nextLine();
+                scanner.nextLine(); // Consume leftover newline
             } else {
                 System.out.println("Please enter a number.");
-                scanner.nextLine();
+                scanner.nextLine(); // Clear invalid input
             }
 
+            // Validate that choice is within valid range
             if (choice < 0 || choice >= categories.length) {
                 System.out.println("Invalid category. Try again.");
             }
@@ -46,12 +52,26 @@ public class InputValidator {
 
     // Gets a valid number of questions.
     public int checkQuestionCount(int maxQuestions) {
-        System.out.print("How many questions do you want? ");
-        int number = scanner.nextInt();
-
+        int number = -1;
+        
         while (number < 1 || number > maxQuestions) {
-            System.out.println("Invalid number. Please enter between 1 and " + maxQuestions );
-            number = scanner.nextInt();
+            System.out.print("How many questions do you want? ");
+            
+            // Fixing 4: Check if input is integer before reading to prevent crash
+            if (scanner.hasNextInt()) {
+                number = scanner.nextInt();
+                // Fixing 3: Consume leftover newline after nextInt() to prevent answer skip
+                scanner.nextLine();
+                
+                // Validate range
+                if (number < 1 || number > maxQuestions) {
+                    System.out.println("Invalid number. Please enter between 1 and " + maxQuestions);
+                }
+            } else {
+                // Handle invalid input like decimals (0.5) or text (abc)
+                System.out.println("Invalid input. Please enter a whole number.");
+                scanner.nextLine(); // Clear the invalid input from buffer
+            }
         }
 
         return number;
@@ -59,16 +79,17 @@ public class InputValidator {
 
     // Gets a valid answer.
     public String checkAnswer() {
-        scanner.nextLine();
         System.out.print("Choose A, B, C or D: ");
-        String answer = scanner.nextLine();
+        // Fixing 1 & 2: Removed extra nextLine(), apply trim and uppercase immediately
+        String answer = scanner.nextLine().trim().toUpperCase();
 
-        while (!answer.trim().toUpperCase().matches("[ABCD]")) {
+        // Keep asking until user enters A, B, C, or D
+        while (!answer.matches("[ABCD]")) {
             System.out.println("Invalid answer. Choose A, B, C or D.");
-            answer = scanner.nextLine();
+            answer = scanner.nextLine().trim().toUpperCase();
         }
 
-        return answer.toUpperCase();
+        return answer;
     }
 
     // Gets a valid Yes or No choice.
@@ -76,6 +97,7 @@ public class InputValidator {
         System.out.print("Do you want to play again? (yes/no): ");
         String choice = scanner.nextLine();
 
+        // Keep asking until user enters yes or no (case insensitive)
         while (!choice.equalsIgnoreCase("yes") &&
                !choice.equalsIgnoreCase("no")) {
             System.out.println("Please enter Yes or No.");
