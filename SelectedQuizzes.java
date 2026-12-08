@@ -9,18 +9,22 @@ public class SelectedQuizzes {
         quizzes = new Quizzes();
     }
     
-    // Get random questions from a category
-    // Example: getSelectedQuizzes("Programming", 3) returns 3 random programming questions
-    public List<Quizzes.Question> getSelectedQuizzes(String category, int numberOfQuizzes) {
-        // Step 1: Get all questions from the category (already in random order)
-        List<Quizzes.Question> allQuestions = quizzes.getQuestionsByCategory(category);
+    // Get random questions from a category using enum
+    // Now accepts Category enum instead of String - safer!
+    public List<Quizzes.Question> getSelectedQuizzes(Category category, int numberOfQuizzes) {
+        // Step 1: Convert enum to String for Quizzes class
+        // Use getDisplayName() to get the category name
+        String categoryName = category.getDisplayName();
         
-        // Step 2: If we ask for more questions than available, return all
+        // Step 2: Get all questions from the category (already in random order)
+        List<Quizzes.Question> allQuestions = quizzes.getQuestionsByCategory(categoryName);
+        
+        // Step 3: If we ask for more questions than available, return all
         if (numberOfQuizzes >= allQuestions.size()) {
             return allQuestions;
         }
         
-        // Step 3: Take only the number of questions we need
+        // Step 4: Take only the number of questions we need
         List<Quizzes.Question> selected = new ArrayList<>();
         for (int i = 0; i < numberOfQuizzes; i++) {
             selected.add(allQuestions.get(i));
@@ -29,9 +33,11 @@ public class SelectedQuizzes {
         return selected;
     }
     
-    // Check how many questions are available in a category
-    public int getAvailableQuestionsCount(String category) {
-        List<Quizzes.Question> questions = quizzes.getQuestionsByCategory(category);
+    // Check how many questions are available in a category using enum
+    public int getAvailableQuestionsCount(Category category) {
+        // Convert enum to String
+        String categoryName = category.getDisplayName();
+        List<Quizzes.Question> questions = quizzes.getQuestionsByCategory(categoryName);
         return questions.size();
     }
 }

@@ -20,15 +20,20 @@ public class InputValidator {
         return name;
     }
 
-    // Gets a valid category choice.
-    public int checkCategory(String[] categories) {
+    // Gets a valid category choice using enum
+    // Returns Category enum instead of int
+    public Category checkCategory() {
         int choice = -1;
+        
+        // Category.values() gives us all enum values as an array
+        Category[] categories = Category.values();
 
         while (choice < 0 || choice >= categories.length) {
             // Fixing 5: Display all categories with numbers so user knows their options
             System.out.println("Choose a category:");
             for (int i = 0; i < categories.length; i++) {
-                System.out.println("  " + i + " - " + categories[i]);
+                // Use getDisplayName() to show the category name
+                System.out.println("  " + i + " - " + categories[i].getDisplayName());
             }
             System.out.print("Enter your choice: ");
 
@@ -47,7 +52,8 @@ public class InputValidator {
             }
         }
 
-        return choice;
+        // Return the selected Category enum
+        return categories[choice];
     }
 
     // Gets a valid number of questions.
