@@ -10,12 +10,18 @@ public class Main {
         HighScore highScore = new HighScore();
         // reads old highscore
         highScore.readResults();
+        runGame(validator, quiz, highScore);
         
         // Fixing 1: Added play again feature - boolean flag to control game loop
+        
+
+    }
+
+    private static void runGame(InputValidator validator,
+                            SelectedQuizzes quiz,
+                            HighScore highScore) {
         boolean playAgain = true;
 
-        
-        
         // Fixing 2: Wrapped entire quiz in while loop so players can replay without restarting program
         while (playAgain) {
             System.out.println("\n=== Welcome to ITHS Quiz game ===");
@@ -68,6 +74,7 @@ public class Main {
                 System.out.println("\n>>>Thank you for playing! Goodbye!<<<");
             }
         }
+
     }
     
     private static boolean askQuestion(Quizzes.Question question, InputValidator validator){
