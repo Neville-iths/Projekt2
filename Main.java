@@ -6,10 +6,22 @@ public class Main {
         InputValidator validator = new InputValidator();
         // SelectedQuizzes: Selects the questions
         SelectedQuizzes quiz = new SelectedQuizzes();
+        //HighScore: adds highscore to game  
+        HighScore highScore = new HighScore();
+        // reads old highscore
+        highScore.readResults();
+        runGame(validator, quiz, highScore);
         
         // Fixing 1: Added play again feature - boolean flag to control game loop
-        boolean playAgain = true;
         
+
+    }
+
+    private static void runGame(InputValidator validator,
+                            SelectedQuizzes quiz,
+                            HighScore highScore) {
+        boolean playAgain = true;
+
         // Fixing 2: Wrapped entire quiz in while loop so players can replay without restarting program
         while (playAgain) {
             System.out.println("\n=== Welcome to ITHS Quiz game ===");
@@ -40,6 +52,9 @@ public class Main {
                     player.increaseScore();
                 }
             }
+            
+            highScore.addResult(player); //add player results to highscore 
+            highScore.saveResults(player); //save results to file 
             // Results in the end of quiz
             System.out.println("\n=== Results ===");
             System.out.println("Name: " + player.getName());
@@ -52,9 +67,14 @@ public class Main {
             String choice2 = validator.checkPlayAgain();
             if (choice2.equalsIgnoreCase("no")) {
                 playAgain = false;
-                System.out.println("\nThank you for playing! Goodbye!");
+                //Show highscore
+                highScore.sortResults();
+                highScore.showResults();
+
+                System.out.println("\n>>>Thank you for playing! Goodbye!<<<");
             }
         }
+
     }
     
     private static boolean askQuestion(Quizzes.Question question, InputValidator validator){

@@ -17,8 +17,6 @@ public class Player {
         //För att testa poäng, behövs inte i spelet (tror jag)
     }                                       
     public void increaseScore() {
-        points++;
-
+        points++;     //Kan användas för att visa Totalpoäng och antal rätta svar: t.ex. 
     }                                               
-
 }
