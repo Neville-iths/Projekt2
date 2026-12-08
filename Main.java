@@ -28,21 +28,19 @@ public class Main {
             String name = validator.checkPlayerName().trim();
             Player player = new Player(name);
 
-            // Menu in numbers matches the category position in the array
-            String[] categories = {"Programming", "Animals", "Tricky questions", "All"};
-            
-            // Fixing 3: Removed duplicate category display - checkCategory() already shows the menu
-            // This prevents categories from being printed twice
-            int choice = validator.checkCategory(categories);
-            String category = categories[choice];
+            // Fixing 3: Using Category enum instead of String array
+            // Enum prevents typos and makes code safer
+            // No need to create array manually - enum has all categories
+            Category selectedCategory = validator.checkCategory();
 
             // Rounds based on most questions (10 for all), less if the category has less available
-            int available = quiz.getAvailableQuestionsCount(category);
+            int available = quiz.getAvailableQuestionsCount(selectedCategory);
             int maxQuestions = Math.min(10, available);
             System.out.println("You can play 1 to " + maxQuestions + " questions!");
             
             int count = validator.checkQuestionCount(maxQuestions);
-            List<Quizzes.Question> questions = quiz.getSelectedQuizzes(category, count);
+            // Pass Category enum to getSelectedQuizzes
+            List<Quizzes.Question> questions = quiz.getSelectedQuizzes(selectedCategory, count);
 
             // For list position starting at 0, then display i + 1 as question number
             for(int i = 0; i< questions.size(); i++){
